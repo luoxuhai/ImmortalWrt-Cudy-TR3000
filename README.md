@@ -1,5 +1,3 @@
-[定制教程](https://xiabee.eu.org/customize.html) | [刷写教程](https://xiabee.eu.org/install.html)
-
 <div align=center>
 <img src="tr3000.png" height=200px align="center">
 </div>
@@ -9,6 +7,14 @@
 ## immortalwrt 源码
 
 编译自 https://github.com/padavanonly/immortalwrt-mt798x-6.6 ，兼容 Cudy Tr3000 128M 新 flash
+
+---
+
+## 无线驱动（MTK 闭源驱动）
+
+本固件使用 MediaTek（联发科）原厂 SDK 无线驱动 `mt_wifi`，通常称为 MTK 闭源驱动，而非官方 OpenWrt 使用的开源 `mt76` 驱动。三个固件版本（128M、128M-Ubootmod、256M）均采用该驱动，适配 Cudy TR3000 的 MT7981 平台及双频 Wi-Fi 6。
+
+无线网络通过 `mtwifi-cfg` 和 `luci-app-mtwifi-cfg` 配置，相关设置与开源驱动版本有所不同。驱动及无线固件包含非完全开源的组件，这并不意味着整个 ImmortalWrt 固件闭源。实际无线性能、稳定性和兼容性取决于驱动版本及使用环境。
 
 ---
 
