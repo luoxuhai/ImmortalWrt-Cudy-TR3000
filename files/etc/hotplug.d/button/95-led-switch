@@ -1,0 +1,33 @@
+#!/bin/sh
+[ "$BUTTON" = "BTN_0" ] || return 0
+STATE=/tmp/tr3000-led-state
+case "$ACTION" in
+    released)
+        mkdir -p "$STATE"
+        for led in /sys/class/leds/*; do
+            [ -f "$led/brightness" ] || continue
+            name="${led##*/}"
+            if [ ! -f "$STATE/$name.brightness" ]; then
+                cat "$led/brightness" > "$STATE/$name.brightness"
+                sed -n 's/.*\[\([^]]*\)\].*/\1/p' \
+                    "$led/trigger" > "$STATE/$name.trigger"
+            fi
+            echo none > "$led/trigger"
+            echo 0 > "$led/brightness"
+        done
+        ;;
+    pressed)
+        for led in /sys/class/leds/*; do
+            name="${led##*/}"
+            [ -f "$STATE/$name.brightness" ] || continue
+            trigger=$(cat "$STATE/$name.trigger")
+            if [ -n "$trigger" ]; then
+                echo "$trigger" > "$led/trigger"
+            fi
+            if [ "$trigger" = "none" ] || [ -z "$trigger" ]; then
+                cat "$STATE/$name.brightness" > "$led/brightness"
+            fi
+        done
+        rm -rf "$STATE"
+        ;;
+esac

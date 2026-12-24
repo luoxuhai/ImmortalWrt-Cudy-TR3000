@@ -53,12 +53,22 @@ echo 1 > /sys/class/gpio/modem_power/value
 
 ---
 
+## 拨动开关控制 LED
+
+固件内置 `/etc/hotplug.d/button/95-led-switch`，监听 TR3000 的 `BTN_0` 开关事件：
+
+- `released`：保存当前 LED 触发器和亮度，关闭 LED。
+- `pressed`：恢复已保存的 LED 触发器和亮度。
+
+该脚本由开关事件触发，不主动读取开机时的开关位置。
+
+---
+
 ## 第三方软件包
 
 - [OpenClash](https://github.com/vernesong/OpenClash)
 - [Bandix](https://github.com/timsaya/luci-app-bandix)
-- [luci-theme-aurora](https://github.com/eamonxg/luci-theme-aurora)
-- [luci-app-aurora-config](https://github.com/eamonxg/luci-app-aurora-config)
+- [Maofan](https://github.com/huladabang/luci-theme-maofan)（默认主题，包含配套仪表盘组件）
 - luci-app-ttyd
 - luci-app-upnp
 - kmod-usb-net-cdc-ether

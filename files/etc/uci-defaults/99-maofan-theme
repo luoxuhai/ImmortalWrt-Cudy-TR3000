@@ -1,0 +1,17 @@
+#!/bin/sh
+[ -d /www/luci-static/maofan ] || exit 1
+
+uci -q set luci.themes.Maofan=/luci-static/maofan
+# Remove obsolete Aurora entries from configuration retained during sysupgrade.
+uci -q delete luci.themes.Aurora
+uci -q delete luci.themes.aurora
+
+# Use Maofan by default, without changing any other explicitly selected theme.
+case "$(uci -q get luci.main.mediaurlbase)" in
+    ''|/luci-static/aurora|/luci-static/bootstrap)
+        uci set luci.main.mediaurlbase=/luci-static/maofan
+        ;;
+esac
+
+uci commit luci
+exit 0

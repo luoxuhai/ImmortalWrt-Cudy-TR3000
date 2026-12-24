@@ -23,7 +23,11 @@ if [ -d "$GITHUB_WORKSPACE/package/luci-compat-keep" ]; then
   cp -r "$GITHUB_WORKSPACE/package/luci-compat-keep" package/
 fi
 
-git clone https://github.com/eamonxg/luci-theme-aurora package/luci-theme-aurora
-git clone https://github.com/eamonxg/luci-app-aurora-config package/luci-app-aurora-config
+# Maofan's buildable packages are located in its packages/ subdirectory.
+maofan_src="$(mktemp -d)" || exit 1
+git clone --depth 1 https://github.com/huladabang/luci-theme-maofan.git "$maofan_src" || exit 1
+mkdir -p package/maofan || exit 1
+cp -a "$maofan_src/packages/." package/maofan/ || exit 1
+rm -rf "$maofan_src"
 git clone https://github.com/timsaya/luci-app-bandix package/luci-app-bandix
 git clone https://github.com/timsaya/openwrt-bandix package/openwrt-bandix
