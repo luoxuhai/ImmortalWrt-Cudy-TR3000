@@ -17,6 +17,17 @@
 #echo 'src-git helloworld https://github.com/fw876/helloworld' >>feeds.conf.default
 #echo 'src-git passwall https://github.com/xiaorouji/openwrt-passwall' >>feeds.conf.default
 
+# Do not bundle the web terminal. MTK TurboACC does not call ttyd,
+# but upstream selects it both as a dependency and a target default.
+turboacc_makefile=package/mtk/applications/luci-app-turboacc-mtk/Makefile
+mediatek_makefile=target/linux/mediatek/Makefile
+if [ -f "$turboacc_makefile" ]; then
+  sed -i -E 's/[[:blank:]]+\+luci-app-ttyd([[:blank:]]|$)/\1/g' "$turboacc_makefile" || exit 1
+fi
+if [ -f "$mediatek_makefile" ]; then
+  sed -i -E 's/[[:blank:]]+luci-app-ttyd([[:blank:]]|$)/\1/g' "$mediatek_makefile" || exit 1
+fi
+
 # Copy custom local packages into OpenWrt tree so they are available during build
 if [ -d "$GITHUB_WORKSPACE/package/luci-compat-keep" ]; then
   mkdir -p package

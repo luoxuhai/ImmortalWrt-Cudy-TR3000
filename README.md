@@ -75,7 +75,7 @@ echo 1 > /sys/class/gpio/modem_power/value
 - [OpenClash](https://github.com/vernesong/OpenClash)
 - [Bandix](https://github.com/timsaya/luci-app-bandix)
 - [Maofan](https://github.com/huladabang/luci-theme-maofan)（默认主题，包含配套仪表盘组件）
-- luci-app-ttyd
+- MTK TurboACC（保留网络加速，不再强制依赖网页终端 TTYD）
 - luci-app-upnp
 - kmod-usb-net-cdc-ether
 - kmod-usb-net-rndis

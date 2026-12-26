@@ -234,6 +234,10 @@ jobs:
             
             # 4. 刷新配置并下载
             make defconfig
+            if grep -Eq '^CONFIG_PACKAGE_(ttyd|luci-app-ttyd|luci-i18n-ttyd-[^=]+)=[ym]$' .config; then
+              echo "::error::TTYD is still selected after make defconfig"
+              exit 1
+            fi
             make download -j$(nproc)
             
             # 5. 开始编译
