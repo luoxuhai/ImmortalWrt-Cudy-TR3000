@@ -73,7 +73,6 @@ echo 1 > /sys/class/gpio/modem_power/value
 ## 第三方软件包
 
 - [OpenClash](https://github.com/vernesong/OpenClash)
-- [Bandix](https://github.com/timsaya/luci-app-bandix)
 - [Maofan](https://github.com/huladabang/luci-theme-maofan)（默认主题，包含配套仪表盘组件）
 - MTK TurboACC（保留网络加速，不再强制依赖网页终端 TTYD）
 - luci-app-upnp

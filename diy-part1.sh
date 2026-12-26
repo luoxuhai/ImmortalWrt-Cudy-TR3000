@@ -40,5 +40,3 @@ git clone --depth 1 https://github.com/huladabang/luci-theme-maofan.git "$maofan
 mkdir -p package/maofan || exit 1
 cp -a "$maofan_src/packages/." package/maofan/ || exit 1
 rm -rf "$maofan_src"
-git clone https://github.com/timsaya/luci-app-bandix package/luci-app-bandix
-git clone https://github.com/timsaya/openwrt-bandix package/openwrt-bandix
